@@ -128,15 +128,17 @@ html.dark .paper-card:hover {
 }
 
 .paper-header {
-  background: rgba(230, 239, 233, 0.84);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: rgba(234, 242, 237, 0.97);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border-bottom: 1px solid #b8cec2;
+  box-shadow: 0 4px 18px -12px rgba(8, 57, 47, 0.18);
 }
 
 html.dark .paper-header {
-  background: rgba(10, 15, 13, 0.76);
-  border-bottom-color: rgba(116, 224, 184, 0.12);
+  background: rgba(10, 15, 13, 0.97);
+  border-bottom-color: rgba(116, 224, 184, 0.14);
+  box-shadow: 0 6px 22px -12px rgba(0, 0, 0, 0.85);
 }
 
 .paper-popover {
