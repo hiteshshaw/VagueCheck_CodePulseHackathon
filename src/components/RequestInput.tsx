@@ -507,7 +507,7 @@ export function RequestInput({
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[10px] font-semibold text-[#0d6e58] dark:border-[#1b4738] dark:bg-[#0d231c] dark:text-[#34d399]">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                    Exact-quote checked
+                    Exact quote check
                   </span>
                 </div>
 

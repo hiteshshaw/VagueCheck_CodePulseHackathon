@@ -74,7 +74,7 @@ export function Header({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0d6e58] opacity-45 motion-reduce:hidden dark:bg-[#34d399]" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0d6e58] dark:bg-[#34d399]" />
               </span>
-              <span>Exact-quote checked · Zero guesswork</span>
+              <span>Exact quote check · Zero guesswork</span>
             </span>
           )}
 
