@@ -223,4 +223,76 @@ describe('reply update verification and approval gating', () => {
     expect(overwrite.nextPoints[1].text).toBe('Add Stripe backend.');
     expect(overwrite.nextPoints[1].quoteSource).toBe('reply');
   });
+
+  it('drops answered questions by topic even when reply uses action: add without matching relatedPointId', () => {
+    const replyText =
+      'Confirmed pages: 4 pages (Home, Gallery, About, Contact). Confirmed launch date: February 20.';
+    const proposal = verifyReplyUpdates(
+      {
+        summary: 'Pages and launch date confirmed.',
+        updates: [
+          {
+            id: 'u-pages',
+            action: 'add',
+            category: 'deliverables',
+            newText: '4 pages: Home, Gallery, About, Contact.',
+            newStatus: 'Confirmed',
+            replyQuote: '4 pages (Home, Gallery, About, Contact)',
+            reason: 'Explicit page list.',
+            contradictsOriginal: false,
+          },
+          {
+            id: 'u-date',
+            action: 'add',
+            category: 'dates',
+            newText: 'Target launch date is February 20.',
+            newStatus: 'Confirmed',
+            replyQuote: 'February 20',
+            reason: 'Exact launch date.',
+            contradictsOriginal: false,
+          },
+        ],
+        newQuestions: [],
+      },
+      replyText,
+      basePoints
+    );
+
+    const outcome = applyApprovedUpdates({
+      currentPoints: basePoints,
+      currentQuestions: [
+        {
+          id: 'q1',
+          priority: 'High',
+          rank: 1,
+          question: 'What specific pages should be included in the website?',
+          whyItMatters: 'Need exact page count.',
+        },
+        {
+          id: 'q2',
+          priority: 'High',
+          rank: 2,
+          question: 'What is your specific target launch date instead of ASAP?',
+          whyItMatters: 'Need firm calendar date.',
+          relatedPointId: 'p1',
+        },
+        {
+          id: 'q3',
+          priority: 'Low',
+          rank: 3,
+          question: 'Should we include custom animations on the hero banner?',
+          whyItMatters: 'Clarifies polish scope.',
+        },
+      ],
+      updates: proposal.updates,
+      approvedIds: new Set(['u-pages', 'u-date']),
+      manuallyEditedIds: new Set(),
+      allowOverwriteIds: new Set(),
+      conflictChoices: {},
+    });
+
+    expect(outcome.nextQuestions).toHaveLength(1);
+    expect(outcome.nextQuestions[0].id).toBe('q3');
+    expect(outcome.nextQuestions[0].rank).toBe(1);
+  });
 });

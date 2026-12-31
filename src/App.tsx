@@ -522,6 +522,13 @@ export default function App() {
     setPoints((prev) =>
       prev.map((point) => (point.id === id ? { ...point, status: nextStatus } : point))
     );
+    if (nextStatus === 'Confirmed') {
+      setQuestions((prev) =>
+        prev
+          .filter((q) => q.relatedPointId !== id)
+          .map((q, idx) => ({ ...q, rank: idx + 1 }))
+      );
+    }
     setManuallyEditedIds((prev) => new Set(prev).add(id));
     showToast(
       nextStatus === 'Confirmed'

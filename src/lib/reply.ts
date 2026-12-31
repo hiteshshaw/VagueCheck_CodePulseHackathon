@@ -181,15 +181,64 @@ export function applyApprovedUpdates(opts: ApplyApprovedOptions): ApplyApprovedR
     appliedCount += 1;
   }
 
-  // Drop questions that the approved reply has now answered (point became Confirmed).
-  const answeredPointIds = new Set(
-    appliedPairs
-      .map((pair) => nextPoints.find((p) => p.id === pair.pointId))
-      .filter((p): p is BriefPoint => !!p && p.status === 'Confirmed')
-      .map((p) => p.id)
-  );
+  // Drop questions that the approved reply has now answered:
+  // 1) Direct match by relatedPointId becoming Confirmed, OR
+  // 2) Topic match when the reply added/confirmed a singular scope area
+  //    (pages, launch deadline, content handoff, budget, definition of done).
+  const newlyConfirmedPoints = appliedPairs
+    .map((pair) => nextPoints.find((p) => p.id === pair.pointId))
+    .filter((p): p is BriefPoint => !!p && p.status === 'Confirmed');
+
+  const answeredPointIds = new Set(newlyConfirmedPoints.map((p) => p.id));
+
+  const confirmedTopics = new Set<string>();
+  for (const p of newlyConfirmedPoints) {
+    const combined = `${p.text} ${p.quote ?? ''}`;
+    if (p.category === 'deliverables' && /\b(page|pages|section|sections|screen|screens|home|gallery|about|contact|pricing)\b/i.test(combined)) {
+      confirmedTopics.add('pages');
+    }
+    if (p.category === 'dates' && /\b(launch|deadline|delivery|target|by\s+[a-z]+|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2})\b/i.test(combined)) {
+      confirmedTopics.add('deadline');
+    }
+    if (p.category === 'responsibilities' || /\b(photos|copy|content|assets|google drive|whatsapp)\b/i.test(combined)) {
+      if (p.category === 'responsibilities' || /\b(send|deliver|share|provide)\b/i.test(combined)) {
+        confirmedTopics.add('content_provider');
+      }
+    }
+    if (requiredCheckKeyForPoint(p) === 'definition_of_done') {
+      confirmedTopics.add('definition_of_done');
+    }
+    if (/\b(budget|price|cost|₹|\$|€|£|inr|usd)\b/i.test(combined)) {
+      confirmedTopics.add('budget');
+    }
+  }
+
+  const isAnsweredByConfirmedTopic = (q: ClientQuestion): boolean => {
+    const qText = `${q.question} ${q.whyItMatters}`;
+    if (confirmedTopics.has('pages') && /\b(specific pages|how many pages|which pages|page count|pages should be included)\b/i.test(qText)) {
+      return true;
+    }
+    if (confirmedTopics.has('deadline') && /\b(launch date|target date|deadline|instead of asap|exact date.*launch|timeline)\b/i.test(qText)) {
+      return true;
+    }
+    if (confirmedTopics.has('content_provider') && /\b(photos|copy|content|assets|text).*(sent|provide|deliver|who|date)\b/i.test(qText)) {
+      return true;
+    }
+    if (confirmedTopics.has('definition_of_done') && /\b(sign[- ]?off|definition of done|criteria.*approve|counts as done)\b/i.test(qText)) {
+      return true;
+    }
+    if (confirmedTopics.has('budget') && /\b(budget|price range|cost)\b/i.test(qText)) {
+      return true;
+    }
+    return false;
+  };
+
   const nextQuestions = previousQuestionsSnapshot
-    .filter((q) => !(q.relatedPointId && answeredPointIds.has(q.relatedPointId)))
+    .filter((q) => {
+      if (q.relatedPointId && answeredPointIds.has(q.relatedPointId)) return false;
+      if (isAnsweredByConfirmedTopic(q)) return false;
+      return true;
+    })
     .map((q, idx) => ({ ...q, rank: idx + 1 }));
 
   if (appliedCount > 0 && opts.newQuestions?.length) {
