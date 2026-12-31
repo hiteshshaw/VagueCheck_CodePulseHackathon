@@ -149,7 +149,7 @@ export function PointsPane({
         {contradictions.length > 0 && (
           <div
             role="status"
-            className="rounded-xl border border-[#f0bfc3] bg-[#fdf0f1] p-3 text-xs text-[#a8242f] dark:border-[#63252c] dark:bg-[#2c1316] dark:text-[#fca5a5]"
+            className="rounded-xl border border-[#f0bfc3] bg-[#fdf0f1] p-3.5 text-[13px] text-[#a8242f] dark:border-[#63252c] dark:bg-[#2c1316] dark:text-[#fca5a5]"
           >
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function PointsPane({
             onClick={() => setChecksOpen((prev) => !prev)}
             aria-expanded={checksOpen}
             aria-controls="five-area-check-list"
-            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold text-[#111916] dark:text-[#eaf2ee]"
+            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left text-[13.5px] font-semibold text-[#111916] dark:text-[#eaf2ee]"
           >
             <span className="inline-flex min-w-0 items-center gap-1.5">
               {checksOpen ? (
@@ -214,17 +214,17 @@ export function PointsPane({
               className="animate-accordion-in divide-y divide-[#d4e0da] border-t border-[#d4e0da] dark:divide-[#23302b] dark:border-[#23302b]"
             >
               {requiredChecks.map((check) => (
-                <li key={check.key} className="flex items-start justify-between gap-3 px-3 py-2 text-xs">
+                <li key={check.key} className="flex items-start justify-between gap-3 px-3.5 py-2.5 text-[13px]">
                   <div className="min-w-0">
                     <p className="font-semibold text-[#111916] dark:text-[#eaf2ee]">{check.label}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-[#42524c] dark:text-[#a6b8b0]">
+                    <p className="mt-0.5 text-xs leading-snug text-[#42524c] dark:text-[#a6b8b0]">
                       {check.detail}
                     </p>
                     {check.evidenceQuote && check.updatedByReply && (
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(check.evidenceQuote!, undefined, 'reply')}
-                        className="mt-1 inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#8a5a00] hover:underline dark:text-[#fcd34d]"
+                        className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#8a5a00] hover:underline dark:text-[#fcd34d]"
                       >
                         <Quote className="h-3 w-3 shrink-0" aria-hidden="true" />
                         <span className="max-w-[260px] truncate">“{check.evidenceQuote}”</span>
@@ -234,7 +234,7 @@ export function PointsPane({
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(check.evidenceQuote!)}
-                        className="mt-1 inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#0d6e58] hover:underline dark:text-[#34d399]"
+                        className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#0d6e58] hover:underline dark:text-[#34d399]"
                       >
                         <Quote className="h-3 w-3 shrink-0" aria-hidden="true" />
                         <span className="max-w-[260px] truncate">“{check.evidenceQuote}”</span>
@@ -312,17 +312,17 @@ export function PointsPane({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono-num inline-flex items-center gap-1.5 rounded-md bg-[#eef5f1] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#334841] uppercase dark:bg-[#182620] dark:text-[#98b4a8]">
+                    <span className="font-mono-num inline-flex items-center gap-1.5 rounded-md bg-[#eef5f1] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#334841] uppercase dark:bg-[#182620] dark:text-[#98b4a8]">
                       <span className={`h-1.5 w-1.5 rounded-full ${statusDot}`} aria-hidden="true" />
                       {CATEGORY_META[point.category].shortLabel}
                     </span>
                     {isManual && (
-                      <span className="rounded-full bg-[#ecfdf5] px-2 py-0.5 text-[10px] font-semibold text-[#0d6e58] dark:bg-[#0d231c] dark:text-[#34d399]">
+                      <span className="rounded-full bg-[#ecfdf5] px-2 py-0.5 text-[11px] font-semibold text-[#0d6e58] dark:bg-[#0d231c] dark:text-[#34d399]">
                         Edited
                       </span>
                     )}
                     {point.quoteSource === 'reply' && (
-                      <span className="font-mono-num rounded-full bg-[#fef7e0] px-2 py-0.5 text-[10px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
+                      <span className="font-mono-num rounded-full bg-[#fef7e0] px-2 py-0.5 text-[11px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
                         From reply
                       </span>
                     )}
@@ -424,7 +424,7 @@ export function PointsPane({
                   </div>
                 ) : (
                   <div className="mt-2.5 flex items-start justify-between gap-2">
-                    <p className="text-[13px] leading-snug font-medium text-[#111916] dark:text-[#eaf2ee]">
+                    <p className="text-[15px] leading-snug font-medium text-[#111916] dark:text-[#eaf2ee]">
                       {point.text}
                     </p>
                     <button
@@ -434,14 +434,14 @@ export function PointsPane({
                       title="Edit wording"
                       className="shrink-0 cursor-pointer rounded-lg p-1 text-[#566660] transition-colors hover:bg-[#e8efec] hover:text-[#111916] dark:text-[#7f948b] dark:hover:bg-[#1f2d27] dark:hover:text-[#eaf2ee]"
                     >
-                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 )}
 
                 {userConfirmedNoQuote && (
-                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#eed384] bg-[#fef7e0] px-2 py-1 text-[11px] font-semibold text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
-                    <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#eed384] bg-[#fef7e0] px-2.5 py-1 text-xs font-semibold text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Confirmed by user, not in request</span>
                   </div>
                 )}
@@ -452,18 +452,18 @@ export function PointsPane({
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(point.quote!, point.id, 'reply')}
-                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#eed384]/80 bg-[#fef7e0]/60 px-2.5 py-2 text-left text-[11px] leading-snug text-[#6c4800] transition-colors hover:border-[#d9a422] hover:bg-[#fef7e0] dark:border-[#5c4716] dark:bg-[#241c0a]/80 dark:text-[#fcd34d]/90 dark:hover:border-[#fcd34d] dark:hover:bg-[#2c220c]"
+                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#eed384]/80 bg-[#fef7e0]/60 px-3 py-2 text-left text-[13px] leading-relaxed text-[#6c4800] transition-colors hover:border-[#d9a422] hover:bg-[#fef7e0] dark:border-[#5c4716] dark:bg-[#241c0a]/80 dark:text-[#fcd34d]/90 dark:hover:border-[#fcd34d] dark:hover:bg-[#2c220c]"
                       >
-                        <Quote className="mt-0.5 h-3 w-3 shrink-0 text-[#8a5a00] dark:text-[#fcd34d]" aria-hidden="true" />
+                        <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-[#8a5a00] dark:text-[#fcd34d]" aria-hidden="true" />
                         <span>“{point.quote}”</span>
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(point.quote!, point.id, 'request')}
-                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#e0ebe5] bg-[#f6faf7] px-2.5 py-2 text-left text-[11px] leading-snug text-[#42524c] transition-colors hover:border-[#0d6e58]/40 hover:bg-[#ecfdf5]/75 hover:text-[#08392f] dark:border-[#1e2d27] dark:bg-[#0c1411] dark:text-[#98b0a5] dark:hover:border-[#34d399]/40 dark:hover:bg-[#0f221b] dark:hover:text-[#d1fae5]"
+                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#e0ebe5] bg-[#f6faf7] px-3 py-2 text-left text-[13px] leading-relaxed text-[#42524c] transition-colors hover:border-[#0d6e58]/40 hover:bg-[#ecfdf5]/75 hover:text-[#08392f] dark:border-[#1e2d27] dark:bg-[#0c1411] dark:text-[#98b0a5] dark:hover:border-[#34d399]/40 dark:hover:bg-[#0f221b] dark:hover:text-[#d1fae5]"
                       >
-                        <Quote className="mt-0.5 h-3 w-3 shrink-0 text-[#0d6e58]/75 dark:text-[#34d399]/75" aria-hidden="true" />
+                        <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0d6e58]/75 dark:text-[#34d399]/75" aria-hidden="true" />
                         <span>“{point.quote}”</span>
                       </button>
                     )}
@@ -471,7 +471,7 @@ export function PointsPane({
                 )}
 
                 {point.note && (
-                  <p className="mt-2 text-[11px] leading-snug text-[#566660] dark:text-[#7f948b]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#566660] dark:text-[#7f948b]">
                     {point.note}
                   </p>
                 )}

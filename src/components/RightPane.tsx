@@ -172,15 +172,15 @@ export function RightPane({
         {activeTab === 'brief' && (
           <div id="rp-panel-brief" role="tabpanel" aria-labelledby="rp-tab-brief" className="animate-card-in space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] text-[#566660] dark:text-[#7f948b]">
+              <p className="text-xs text-[#566660] dark:text-[#7f948b]">
                 Confirmed points only · open areas stay “{TBC_TEXT}”
               </p>
               <CopyButton text={briefPlainText} label="Copy brief" size="xs" />
             </div>
 
             {checklistItems.length === 0 && (
-              <div className="flex items-start gap-2 rounded-xl border border-[#eed384] bg-[#fef7e0] px-3 py-2.5 text-[11px] text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <div className="flex items-start gap-2 rounded-xl border border-[#eed384] bg-[#fef7e0] px-3 py-2.5 text-xs text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   <span className="font-semibold">0 confirmed facts yet</span> — send the follow-up
                   questions to the client before quoting.
@@ -188,11 +188,11 @@ export function RightPane({
               </div>
             )}
 
-            <div className="space-y-2.5 rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/75 p-3 dark:border-[#1f2e28] dark:bg-[#0c1411]/80">
+            <div className="space-y-2.5 rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/75 p-3.5 dark:border-[#1f2e28] dark:bg-[#0c1411]/80">
               <div>
                 <label
                   htmlFor="brief-title-input"
-                  className="mb-0.5 block font-mono-num text-[10px] font-semibold tracking-wider text-[#566660] uppercase dark:text-[#7f948b]"
+                  className="mb-0.5 block font-mono-num text-[11px] font-semibold tracking-wider text-[#566660] uppercase dark:text-[#7f948b]"
                 >
                   Project title
                 </label>
@@ -201,14 +201,14 @@ export function RightPane({
                   type="text"
                   value={title}
                   onChange={(e) => onTitleChange(e.target.value)}
-                  className="w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-sm font-bold text-[#111916] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#eaf2ee] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
+                  className="w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-base font-bold text-[#111916] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#eaf2ee] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="brief-summary-input"
-                  className="mb-0.5 block font-mono-num text-[10px] font-semibold tracking-wider text-[#566660] uppercase dark:text-[#7f948b]"
+                  className="mb-0.5 block font-mono-num text-[11px] font-semibold tracking-wider text-[#566660] uppercase dark:text-[#7f948b]"
                 >
                   Summary
                 </label>
@@ -217,19 +217,19 @@ export function RightPane({
                   value={summary}
                   onChange={(e) => onSummaryChange(e.target.value)}
                   rows={2}
-                  className="w-full resize-none rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-xs leading-relaxed text-[#42524c] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#a6b8b0] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
+                  className="w-full resize-none rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-[13.5px] leading-relaxed text-[#42524c] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#a6b8b0] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
                 />
               </div>
             </div>
 
             <div className="divide-y divide-[#e2ece7] dark:divide-[#1f2e28]">
               {briefSections.map((section) => (
-                <div key={section.category} className="py-3 first:pt-1">
+                <div key={section.category} className="py-3.5 first:pt-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="inline-flex items-center gap-2 text-xs font-bold text-[#111916] dark:text-[#eaf2ee]">
+                    <h3 className="inline-flex items-center gap-2 text-sm font-bold text-[#111916] dark:text-[#eaf2ee]">
                       <span
                         className={[
-                          'h-1.5 w-1.5 rounded-full',
+                          'h-2 w-2 rounded-full',
                           section.isTbc
                             ? 'bg-[#d9a422]'
                             : 'bg-[#0d6e58] dark:bg-[#34d399]',
@@ -239,28 +239,28 @@ export function RightPane({
                       <span>{section.label}</span>
                     </h3>
                     {section.isTbc ? (
-                      <span className="rounded-full bg-[#fef7e0] px-2 py-0.5 text-[10px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
+                      <span className="rounded-full bg-[#fef7e0] px-2.5 py-0.5 text-[11px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
                         {TBC_TEXT}
                       </span>
                     ) : (
-                      <span className="font-mono-num rounded-full bg-[#eef5f1] px-1.5 py-0.5 text-[10px] font-semibold text-[#0d6e58] dark:bg-[#16251f] dark:text-[#34d399]">
+                      <span className="font-mono-num rounded-full bg-[#eef5f1] px-2 py-0.5 text-[11px] font-semibold text-[#0d6e58] dark:bg-[#16251f] dark:text-[#34d399]">
                         {section.items.length}
                       </span>
                     )}
                   </div>
 
                   {!section.isTbc && (
-                    <ul className="mt-2 space-y-1.5 pl-3.5 text-xs text-[#374842] dark:text-[#a6b8b0]">
+                    <ul className="mt-2 space-y-2 pl-4 text-[13.5px] text-[#374842] dark:text-[#a6b8b0]">
                       {section.items.map((item) => (
-                        <li key={item.id} className="relative leading-snug">
+                        <li key={item.id} className="relative leading-relaxed">
                           <span
-                            className="absolute top-[7px] -left-3 h-1 w-1 rounded-full bg-[#0d6e58]/60 dark:bg-[#34d399]/60"
+                            className="absolute top-[9px] -left-3 h-1.5 w-1.5 rounded-full bg-[#0d6e58]/60 dark:bg-[#34d399]/60"
                             aria-hidden="true"
                           />
                           <span>{item.text}</span>
                           {isUserConfirmedWithoutQuote(item) && (
-                            <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-[#fef7e0] px-1.5 py-0.5 text-[10px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
-                              <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" />
+                            <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-[#fef7e0] px-1.5 py-0.5 text-[11px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
+                              <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                               {USER_CONFIRMED_MARKER}
                             </span>
                           )}
@@ -275,7 +275,7 @@ export function RightPane({
             <div>
               <label
                 htmlFor="brief-notes-input"
-                className="mb-1 block text-[11px] font-semibold text-[#42524c] dark:text-[#a6b8b0]"
+                className="mb-1.5 block text-xs font-semibold text-[#42524c] dark:text-[#a6b8b0]"
               >
                 Extra notes (optional)
               </label>
@@ -285,7 +285,7 @@ export function RightPane({
                 onChange={(e) => onExtraNotesChange(e.target.value)}
                 rows={2}
                 placeholder="Add assumptions or payment notes before copying…"
-                className="w-full resize-y rounded-xl border border-[#d4e0da] bg-[#f5f7f5] px-3 py-2 text-xs leading-relaxed text-[#111916] placeholder-[#566660]/70 outline-none focus:border-[#0d6e58] focus:bg-white dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#eaf2ee] dark:placeholder-[#7f948b]/70 dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
+                className="w-full resize-y rounded-xl border border-[#d4e0da] bg-[#f5f7f5] px-3 py-2 text-[13.5px] leading-relaxed text-[#111916] placeholder-[#566660]/70 outline-none focus:border-[#0d6e58] focus:bg-white dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#eaf2ee] dark:placeholder-[#7f948b]/70 dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
               />
             </div>
           </div>
@@ -301,7 +301,7 @@ export function RightPane({
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-num text-xs font-semibold text-[#0d6e58] dark:text-[#34d399]">
+                <span className="font-mono-num text-[13px] font-semibold text-[#0d6e58] dark:text-[#34d399]">
                   {completedCount} / {checklistItems.length} complete
                 </span>
                 <CopyButton text={checklistPlainText} label="Copy checklist" size="xs" />
@@ -335,7 +335,7 @@ export function RightPane({
                   const checked = checkedIds.has(item.id);
                   return (
                     <li key={item.id}>
-                      <label className="paper-card flex cursor-pointer items-start gap-2.5 rounded-xl p-3 text-xs">
+                      <label className="paper-card flex cursor-pointer items-start gap-2.5 rounded-xl p-3 text-[13.5px]">
                         <input
                           type="checkbox"
                           checked={checked}
@@ -380,8 +380,8 @@ export function RightPane({
             {/* Paste-ready client follow-up message */}
             <div className="space-y-2 rounded-xl border border-[#d4e0da] bg-[#f5f7f5] p-3 dark:border-[#23302b] dark:bg-[#0d1411]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111916] dark:text-[#eaf2ee]">
-                  <Send className="h-3.5 w-3.5 text-[#0d6e58] dark:text-[#34d399]" aria-hidden="true" />
+                <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111916] dark:text-[#eaf2ee]">
+                  <Send className="h-4 w-4 text-[#0d6e58] dark:text-[#34d399]" aria-hidden="true" />
                   Ready-to-send message
                 </h3>
                 <SlidingTabBar
@@ -401,11 +401,11 @@ export function RightPane({
                   value={clientMessage}
                   rows={messageTone === 'chat' ? 6 : 9}
                   aria-label="Client follow-up message preview"
-                  className="vc-scroll w-full resize-y rounded-lg border border-[#d4e0da] bg-white p-2.5 text-[11px] leading-relaxed text-[#111916] outline-none dark:border-[#23302b] dark:bg-[#111815] dark:text-[#eaf2ee]"
+                  className="vc-scroll w-full resize-y rounded-lg border border-[#d4e0da] bg-white p-3 text-[13px] leading-relaxed text-[#111916] outline-none dark:border-[#23302b] dark:bg-[#111815] dark:text-[#eaf2ee]"
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] text-[#566660] dark:text-[#7f948b]">
+                <span className="text-[11px] text-[#566660] dark:text-[#7f948b]">
                   Built only from the questions below. Replace [placeholders] before sending.
                 </span>
                 <CopyButton text={clientMessage} label="Copy message" size="xs" />
@@ -413,7 +413,7 @@ export function RightPane({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span className="font-mono-num text-xs font-semibold text-[#42524c] dark:text-[#a6b8b0]">
+              <span className="font-mono-num text-[13px] font-semibold text-[#42524c] dark:text-[#a6b8b0]">
                 {orderedQuestions.length} ranked questions
               </span>
               <div className="flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export function RightPane({
                 <button
                   type="button"
                   onClick={() => onTabChange('reply')}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#c8d6cf] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0d6e58] hover:bg-[#ecfdf5] dark:border-[#293832] dark:bg-[#18221e] dark:text-[#34d399]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#c8d6cf] bg-white px-2.5 py-1 text-xs font-semibold text-[#0d6e58] hover:bg-[#ecfdf5] dark:border-[#293832] dark:bg-[#18221e] dark:text-[#34d399]"
                 >
                   Open Reply
                 </button>
@@ -429,7 +429,7 @@ export function RightPane({
             </div>
 
             {orderedQuestions.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#c5d4cd] p-5 text-center text-xs text-[#566660] dark:border-[#23302b] dark:text-[#7f948b]">
+              <div className="rounded-xl border border-dashed border-[#c5d4cd] p-5 text-center text-[13px] text-[#566660] dark:border-[#23302b] dark:text-[#7f948b]">
                 No open questions right now.
               </div>
             ) : (
@@ -439,14 +439,14 @@ export function RightPane({
                     ? points.find((p) => p.id === q.relatedPointId)
                     : undefined;
                   return (
-                    <li key={q.id} className="paper-card rounded-xl p-3 text-xs">
+                    <li key={q.id} className="paper-card rounded-xl p-3.5 text-[13.5px]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono-num text-[10px] font-semibold text-[#566660] dark:text-[#7f948b]">
+                        <span className="font-mono-num text-[11px] font-semibold text-[#566660] dark:text-[#7f948b]">
                           Q{q.rank}
                         </span>
                         <span
                           className={[
-                            'rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                            'rounded-full border px-2.5 py-0.5 text-[11px] font-semibold',
                             PRIORITY_STYLES[q.priority] ?? PRIORITY_STYLES.Medium,
                           ].join(' ')}
                         >
@@ -457,7 +457,7 @@ export function RightPane({
                       <p className="mt-1.5 leading-snug font-semibold text-[#111916] dark:text-[#eaf2ee]">
                         {q.question}
                       </p>
-                      <p className="mt-1 text-[11px] leading-snug text-[#42524c] dark:text-[#a6b8b0]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#42524c] dark:text-[#a6b8b0]">
                         <span className="font-semibold">Why:</span> {q.whyItMatters}
                       </p>
 
@@ -471,9 +471,9 @@ export function RightPane({
                               relatedPoint.quoteSource ?? 'request'
                             )
                           }
-                          className="mt-2 inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#0d6e58] hover:underline dark:text-[#34d399]"
+                          className="mt-2 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#0d6e58] hover:underline dark:text-[#34d399]"
                         >
-                          <Quote className="h-3 w-3" aria-hidden="true" />
+                          <Quote className="h-3.5 w-3.5" aria-hidden="true" />
                           Highlight quote
                         </button>
                       )}

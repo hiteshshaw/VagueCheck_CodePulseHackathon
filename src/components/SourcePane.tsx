@@ -51,16 +51,16 @@ export function SourcePane({
     >
       <div className="flex items-center justify-between gap-2 border-b border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-3.5 dark:border-[#21302a] dark:bg-[#101915]/80">
         <div>
-          <h2 className="text-sm font-bold tracking-[-0.01em] text-[#111916] dark:text-[#eaf2ee]">
+          <h2 className="text-[15px] font-bold tracking-[-0.01em] text-[#111916] dark:text-[#eaf2ee]">
             Original request
           </h2>
-          <p className="text-[11px] text-[#566660] dark:text-[#7f948b]">
+          <p className="text-xs text-[#566660] dark:text-[#7f948b]">
             Verbatim text · click quotes to highlight
           </p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono-num text-[11px] font-medium whitespace-nowrap text-[#42524c] dark:text-[#a6b8b0]">
+          <span className="font-mono-num text-xs font-medium whitespace-nowrap text-[#42524c] dark:text-[#a6b8b0]">
             Vague ({vagueTerms.length})
           </span>
           <SquashToggle
@@ -95,7 +95,7 @@ export function SourcePane({
       )}
 
       <div className="vc-scroll min-h-0 flex-1 space-y-4 overflow-y-auto pr-0.5">
-        <div className="rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/80 p-3.5 text-[13px] leading-[1.78] whitespace-pre-wrap text-[#111916] dark:border-[#1f2e28] dark:bg-[#0c1411]/85 dark:text-[#eaf2ee]">
+        <div className="rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/80 p-4 text-[14.5px] leading-[1.8] whitespace-pre-wrap text-[#111916] dark:border-[#1f2e28] dark:bg-[#0c1411]/85 dark:text-[#eaf2ee]">
           {segments.map((seg, idx) => {
             if (seg.isQuoteMatch) {
               const refProp = !assignedMatchRef
@@ -148,9 +148,9 @@ export function SourcePane({
               return (
                 <div
                   key={reply.id}
-                  className="border-l-2 border-[#d9a422]/65 pl-3 text-[12.5px] leading-[1.7] dark:border-[#fcd34d]/60"
+                  className="border-l-2 border-[#d9a422]/65 pl-3 text-[14px] leading-[1.75] dark:border-[#fcd34d]/60"
                 >
-                  <p className="font-mono-num mb-1 text-[10px] font-semibold text-[#8a5a00] dark:text-[#fcd34d]">
+                  <p className="font-mono-num mb-1 text-[11px] font-semibold text-[#8a5a00] dark:text-[#fcd34d]">
                     Reply #{rIdx + 1} · {reply.timestamp}
                   </p>
                   <div>
@@ -183,7 +183,7 @@ export function SourcePane({
       </div>
 
       {selectedVague && (
-        <div className="mt-3 rounded-xl border border-[#eed384] bg-[#fef7e0] p-3 text-xs text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
+        <div className="mt-3 rounded-xl border border-[#eed384] bg-[#fef7e0] p-3 text-[13px] text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-bold">“{selectedVague.term}”</p>
@@ -212,7 +212,7 @@ export function SourcePane({
                 type="button"
                 onClick={() => setSelectedVague(active ? null : term)}
                 className={[
-                  'cursor-pointer rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors',
+                  'cursor-pointer rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
                   active
                     ? 'border-[#d9a422] bg-[#d9a422] text-[#111916]'
                     : 'border-[#eed384] bg-[#fef7e0] text-[#8a5a00] hover:bg-[#fbeeb9] dark:border-[#5c4716] dark:bg-[#29200c] dark:text-[#fcd34d]',
@@ -227,8 +227,8 @@ export function SourcePane({
 
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-2.5 text-[11px] text-[#566660] dark:border-[#21302a] dark:bg-[#101915]/80 dark:text-[#7f948b]">
-        <span className="rounded-md border border-[#d4e0da] bg-white px-2 py-0.5 text-[10.5px] font-medium text-[#42524c] dark:border-[#23302b] dark:bg-[#141e1a] dark:text-[#a6b8b0]">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-2.5 text-xs text-[#566660] dark:border-[#21302a] dark:bg-[#101915]/80 dark:text-[#7f948b]">
+        <span className="rounded-md border border-[#d4e0da] bg-white px-2 py-0.5 text-[11px] font-medium text-[#42524c] dark:border-[#23302b] dark:bg-[#141e1a] dark:text-[#a6b8b0]">
           {channelLabel}
         </span>
         <div className="flex items-center gap-2">
