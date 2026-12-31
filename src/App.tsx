@@ -534,6 +534,7 @@ export default function App() {
       setAppliedReplies((prev) => [...prev, replyEntry]);
     }
     setReplyProposal(null);
+    setReplyText('');
     setReplyError(null);
     showToast(summaryMessage);
   };
