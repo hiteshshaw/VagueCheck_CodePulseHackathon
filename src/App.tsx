@@ -35,6 +35,7 @@ type ViewMode = 'input' | 'loading' | 'workspace';
 type MobileColumn = 'original' | 'points' | 'brief';
 
 const HISTORY_STORAGE_KEY = 'vaguecheck-history';
+const ACTIVE_SESSION_KEY = 'vaguecheck-active-session';
 const MAX_UNDO_STEPS = 20;
 
 interface UndoSnapshot {
@@ -52,6 +53,8 @@ interface SessionHistoryEntry {
   timestamp: string;
   sourceText: string;
   appliedReplies?: AppliedReply[];
+  pendingReplyText?: string;
+  pendingReplyProposal?: ReplyAnalysisResult | null;
   projectTitle: string;
   summary: string;
   extraNotes: string;
@@ -130,6 +133,111 @@ export default function App() {
   const [replyError, setReplyError] = useState<{ message: string; status?: number } | null>(null);
   const [replyProposal, setReplyProposal] = useState<ReplyAnalysisResult | null>(null);
   const [undoStack, setUndoStack] = useState<UndoSnapshot[]>([]);
+
+  // Auto-restore active workspace on same-tab page refresh (fresh tabs still open on Start Screen)
+  useEffect(() => {
+    try {
+      const savedActiveId = sessionStorage.getItem(ACTIVE_SESSION_KEY);
+      if (!savedActiveId) return;
+      const entry = sessionHistory.find((h) => h.id === savedActiveId);
+      if (!entry) return;
+      setShowSplash(false);
+      setActiveSessionId(entry.id);
+      setRawText(entry.sourceText);
+      setAppliedReplies((entry.appliedReplies ?? []).map((r) => ({ ...r })));
+      setProjectTitle(entry.projectTitle);
+      setSummary(entry.summary);
+      setExtraNotes(entry.extraNotes);
+      setPoints(entry.points.map((p) => ({ ...p })));
+      setVagueTerms(entry.vagueTerms.map((v) => ({ ...v })));
+      setRequiredChecks(entry.requiredChecks.map((c) => ({ ...c })));
+      setQuestions(entry.questions.map((q) => ({ ...q })));
+      setContradictions([...entry.contradictions]);
+      setConflictingPointIds([...entry.conflictingPointIds]);
+      setResolvedConflictIds([...entry.resolvedConflictIds]);
+      setManuallyEditedIds(new Set(entry.manuallyEditedIds));
+      setCheckedIds(new Set(entry.checkedIds));
+      setSourceMode(entry.sourceMode);
+      setActiveSampleId(entry.activeSampleId);
+      setChannelLabel(entry.channelLabel);
+      setReplyText(entry.pendingReplyText ?? '');
+      setReplyProposal(entry.pendingReplyProposal ?? null);
+      if (entry.pendingReplyProposal) setRightTab('reply');
+      setHasWorkspace(true);
+      setViewMode('workspace');
+    } catch {
+      // ignore storage errors
+    }
+    // Run once on mount only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Track which session is currently open in this tab
+  useEffect(() => {
+    try {
+      if (viewMode === 'workspace' && activeSessionId) {
+        sessionStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId);
+      } else if (viewMode === 'input') {
+        sessionStorage.removeItem(ACTIVE_SESSION_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [viewMode, activeSessionId]);
+
+  // Continuously sync live workspace edits, applied replies, and pending proposals into history
+  useEffect(() => {
+    if (!hasWorkspace || !activeSessionId) return;
+    setSessionHistory((prev) => {
+      const existing = prev.find((h) => h.id === activeSessionId);
+      if (!existing) return prev;
+      const updated: SessionHistoryEntry = {
+        ...existing,
+        sourceText: rawText,
+        appliedReplies: appliedReplies.map((r) => ({ ...r })),
+        pendingReplyText: replyText,
+        pendingReplyProposal: replyProposal,
+        projectTitle,
+        summary,
+        extraNotes,
+        points: points.map((p) => ({ ...p })),
+        vagueTerms: vagueTerms.map((v) => ({ ...v })),
+        requiredChecks: requiredChecks.map((c) => ({ ...c })),
+        questions: questions.map((q) => ({ ...q })),
+        contradictions: [...contradictions],
+        conflictingPointIds: [...conflictingPointIds],
+        resolvedConflictIds: [...resolvedConflictIds],
+        manuallyEditedIds: Array.from(manuallyEditedIds),
+        checkedIds: Array.from(checkedIds),
+        sourceMode,
+        activeSampleId,
+        channelLabel,
+      };
+      return prev.map((h) => (h.id === activeSessionId ? updated : h));
+    });
+  }, [
+    hasWorkspace,
+    activeSessionId,
+    rawText,
+    appliedReplies,
+    replyText,
+    replyProposal,
+    projectTitle,
+    summary,
+    extraNotes,
+    points,
+    vagueTerms,
+    requiredChecks,
+    questions,
+    contradictions,
+    conflictingPointIds,
+    resolvedConflictIds,
+    manuallyEditedIds,
+    checkedIds,
+    sourceMode,
+    activeSampleId,
+    channelLabel,
+  ]);
 
   useEffect(() => {
     try {
@@ -368,11 +476,11 @@ export default function App() {
     setActiveSampleId(entry.activeSampleId);
     setChannelLabel(entry.channelLabel);
     setActiveHighlight(null);
-    setReplyText('');
+    setReplyText(entry.pendingReplyText ?? '');
     setReplyError(null);
-    setReplyProposal(null);
+    setReplyProposal(entry.pendingReplyProposal ?? null);
     setUndoStack([]);
-    setRightTab('brief');
+    setRightTab(entry.pendingReplyProposal ? 'reply' : 'brief');
     setMobileCol('points');
     setHasWorkspace(true);
     setViewMode('workspace');
