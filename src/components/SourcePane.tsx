@@ -55,7 +55,7 @@ export function SourcePane({
             Original request
           </h2>
           <p className="text-xs text-[#566660] dark:text-[#7f948b]">
-            Verbatim text · click quotes to highlight
+            Exact message · click quotes to highlight
           </p>
         </div>
 

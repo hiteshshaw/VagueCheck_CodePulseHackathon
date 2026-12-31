@@ -137,7 +137,7 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
             className="font-mono-num animate-splash-pill mt-6 text-[11px] font-semibold tracking-[0.26em] text-[#566660] uppercase sm:text-xs dark:text-[#7f948b]"
             style={{ animationDelay: '1360ms' }}
           >
-            Verbatim-Checked · Zero Guesswork
+            Exact-Quote Checked · Zero Guesswork
           </span>
         </div>
 

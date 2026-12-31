@@ -488,7 +488,7 @@ export function RequestInput({
               How it works
             </p>
             <h2 className="font-editorial mt-1 text-3xl text-[#111916] sm:text-4xl dark:text-[#eaf2ee]">
-              Every claim earns a verbatim quote
+              Every claim earns an exact quote
             </h2>
           </div>
           <p className="max-w-xs text-xs leading-relaxed text-[#566660] dark:text-[#7f948b]">
@@ -507,7 +507,7 @@ export function RequestInput({
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 text-[10px] font-semibold text-[#0d6e58] dark:border-[#1b4738] dark:bg-[#0d231c] dark:text-[#34d399]">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                    Verbatim checked
+                    Exact-quote checked
                   </span>
                 </div>
 
@@ -623,7 +623,7 @@ export function RequestInput({
                     Character-exact quote check
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#42524c] dark:text-[#a6b8b0]">
-                    Every quote is verified verbatim against the source text. Unverified or
+                    Every quote is checked word-for-word against the original message. Unverified or
                     conflicting claims downgrade to Unclear automatically.
                   </p>
                 </div>
