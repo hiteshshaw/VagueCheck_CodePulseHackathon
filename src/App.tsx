@@ -672,13 +672,13 @@ export default function App() {
           </div>
 
           {/* 3-column desktop layout */}
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
             <div
               id="mob-panel-original"
               role="tabpanel"
               aria-labelledby="mob-tab-original"
               className={[
-                'animate-handoff-in lg:col-span-3 lg:block',
+                'animate-handoff-in lg:col-span-3 lg:block lg:h-[calc(100vh-14.25rem)] lg:min-h-[560px]',
                 mobileCol === 'original' ? 'block' : 'hidden',
               ].join(' ')}
               style={{ animationDelay: '0ms' }}
@@ -700,7 +700,7 @@ export default function App() {
               role="tabpanel"
               aria-labelledby="mob-tab-points"
               className={[
-                'animate-handoff-in lg:col-span-5 lg:block',
+                'animate-handoff-in lg:col-span-5 lg:block lg:h-[calc(100vh-14.25rem)] lg:min-h-[560px]',
                 mobileCol === 'points' ? 'block' : 'hidden',
               ].join(' ')}
               style={{ animationDelay: '65ms' }}
@@ -722,7 +722,7 @@ export default function App() {
               role="tabpanel"
               aria-labelledby="mob-tab-brief"
               className={[
-                'animate-handoff-in lg:col-span-4 lg:block',
+                'animate-handoff-in lg:col-span-4 lg:block lg:h-[calc(100vh-14.25rem)] lg:min-h-[560px]',
                 mobileCol === 'brief' ? 'block' : 'hidden',
               ].join(' ')}
               style={{ animationDelay: '130ms' }}

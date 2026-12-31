@@ -154,9 +154,9 @@ export function RightPane({
   return (
     <section
       aria-label="Brief, checklist, questions, and reply loop"
-      className="paper-panel flex h-full flex-col rounded-2xl p-4"
+      className="paper-panel flex h-full flex-col overflow-hidden rounded-2xl"
     >
-      <div className="border-b border-[#d4e0da] pb-3 dark:border-[#23302b]">
+      <div className="border-b border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-3 dark:border-[#21302a] dark:bg-[#101915]/80">
         <SlidingTabBar
           options={tabs}
           activeId={activeTab}
@@ -167,7 +167,7 @@ export function RightPane({
         />
       </div>
 
-      <div className="vc-scroll mt-3 max-h-[680px] flex-1 overflow-y-auto pr-0.5">
+      <div className="vc-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3.5">
         {/* Brief */}
         {activeTab === 'brief' && (
           <div id="rp-panel-brief" role="tabpanel" aria-labelledby="rp-tab-brief" className="animate-card-in space-y-4">
@@ -188,7 +188,7 @@ export function RightPane({
               </div>
             )}
 
-            <div className="space-y-2 border-b border-[#d4e0da]/70 pb-3 dark:border-[#23302b]/80">
+            <div className="space-y-2.5 rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/75 p-3 dark:border-[#1f2e28] dark:bg-[#0c1411]/80">
               <div>
                 <label
                   htmlFor="brief-title-input"
@@ -201,7 +201,7 @@ export function RightPane({
                   type="text"
                   value={title}
                   onChange={(e) => onTitleChange(e.target.value)}
-                  className="w-full rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-[#111916] transition-colors outline-none hover:bg-[#f5f7f5]/70 focus:border-[#0d6e58] focus:bg-white dark:text-[#eaf2ee] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
+                  className="w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-sm font-bold text-[#111916] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#eaf2ee] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
                 />
               </div>
 
@@ -217,30 +217,47 @@ export function RightPane({
                   value={summary}
                   onChange={(e) => onSummaryChange(e.target.value)}
                   rows={2}
-                  className="w-full resize-y rounded-lg border border-transparent bg-transparent px-2 py-1 text-xs leading-relaxed text-[#42524c] transition-colors outline-none hover:bg-[#f5f7f5]/70 focus:border-[#0d6e58] focus:bg-white dark:text-[#a6b8b0] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
+                  className="w-full resize-none rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-xs leading-relaxed text-[#42524c] transition-colors outline-none hover:bg-white/80 focus:border-[#0d6e58] focus:bg-white dark:text-[#a6b8b0] dark:hover:bg-[#141e1a] dark:focus:border-[#34d399] dark:focus:bg-[#0a100e]"
                 />
               </div>
             </div>
 
-            <div className="divide-y divide-[#d4e0da]/70 dark:divide-[#23302b]/80">
+            <div className="divide-y divide-[#e2ece7] dark:divide-[#1f2e28]">
               {briefSections.map((section) => (
-                <div key={section.category} className="py-3 first:pt-0">
+                <div key={section.category} className="py-3 first:pt-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold text-[#111916] dark:text-[#eaf2ee]">
-                      {section.label}
+                    <h3 className="inline-flex items-center gap-2 text-xs font-bold text-[#111916] dark:text-[#eaf2ee]">
+                      <span
+                        className={[
+                          'h-1.5 w-1.5 rounded-full',
+                          section.isTbc
+                            ? 'bg-[#d9a422]'
+                            : 'bg-[#0d6e58] dark:bg-[#34d399]',
+                        ].join(' ')}
+                        aria-hidden="true"
+                      />
+                      <span>{section.label}</span>
                     </h3>
-                    {section.isTbc && (
+                    {section.isTbc ? (
                       <span className="rounded-full bg-[#fef7e0] px-2 py-0.5 text-[10px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
                         {TBC_TEXT}
+                      </span>
+                    ) : (
+                      <span className="font-mono-num rounded-full bg-[#eef5f1] px-1.5 py-0.5 text-[10px] font-semibold text-[#0d6e58] dark:bg-[#16251f] dark:text-[#34d399]">
+                        {section.items.length}
                       </span>
                     )}
                   </div>
 
                   {!section.isTbc && (
-                    <ul className="mt-1.5 space-y-1 text-xs text-[#42524c] dark:text-[#a6b8b0]">
+                    <ul className="mt-2 space-y-1.5 pl-3.5 text-xs text-[#374842] dark:text-[#a6b8b0]">
                       {section.items.map((item) => (
-                        <li key={item.id} className="leading-snug">
-                          <span>• {item.text}</span>
+                        <li key={item.id} className="relative leading-snug">
+                          <span
+                            className="absolute top-[7px] -left-3 h-1 w-1 rounded-full bg-[#0d6e58]/60 dark:bg-[#34d399]/60"
+                            aria-hidden="true"
+                          />
+                          <span>{item.text}</span>
                           {isUserConfirmedWithoutQuote(item) && (
                             <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-[#fef7e0] px-1.5 py-0.5 text-[10px] font-semibold text-[#8a5a00] dark:bg-[#29200c] dark:text-[#fcd34d]">
                               <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" />

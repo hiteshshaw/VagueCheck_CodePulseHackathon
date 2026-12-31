@@ -79,41 +79,47 @@ export function SummaryBar({
           </p>
         </div>
 
-        {/* Clean minimal counters + multi-step Undo */}
-        <div className="flex shrink-0 flex-wrap items-center gap-4 text-xs">
+        {/* Crisp tinted status stat pills + multi-step Undo */}
+        <div className="flex shrink-0 flex-wrap items-center gap-2 text-xs">
           {undoCount > 0 && onUndo && (
             <button
               type="button"
               onClick={onUndo}
               title="Undo last change (Ctrl/⌘ + Z)"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#c8d6cf] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111916] transition-colors hover:bg-[#e8efec] dark:border-[#293832] dark:bg-[#18221e] dark:text-[#eaf2ee] dark:hover:bg-[#1f2d27]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#c8d6cf] bg-white px-3 py-1 text-[11px] font-semibold text-[#111916] shadow-xs transition-colors hover:bg-[#e8efec] dark:border-[#293832] dark:bg-[#18221e] dark:text-[#eaf2ee] dark:hover:bg-[#1f2d27]"
             >
               <Undo2 className="h-3 w-3 text-[#0d6e58] dark:text-[#34d399]" aria-hidden="true" />
               <span>Undo</span>
               <span className="font-mono-num text-[10px] opacity-75">({undoCount})</span>
             </button>
           )}
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#0d6e58] dark:text-[#34d399]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#bdebd5] bg-[#ecfdf5]/90 px-3 py-1 font-medium text-[#0d6e58] dark:border-[#1b4738] dark:bg-[#0d231c]/90 dark:text-[#34d399]">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Confirmed</span>
-            <span className="font-mono-num font-bold">{confirmed}</span>
+            <span className="font-mono-num ml-0.5 rounded-full bg-white/80 px-1.5 py-0.2 text-[11px] font-bold dark:bg-[#071510]/60">
+              {confirmed}
+            </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#8a5a00] dark:text-[#fcd34d]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eed384] bg-[#fef7e0]/90 px-3 py-1 font-medium text-[#8a5a00] dark:border-[#5c4716] dark:bg-[#29200c]/90 dark:text-[#fcd34d]">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Unclear</span>
-            <span className="font-mono-num font-bold">{unclear}</span>
+            <span className="font-mono-num ml-0.5 rounded-full bg-white/80 px-1.5 py-0.2 text-[11px] font-bold dark:bg-[#1a1405]/60">
+              {unclear}
+            </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#a8242f] dark:text-[#fca5a5]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f0bfc3] bg-[#fdf0f1]/90 px-3 py-1 font-medium text-[#a8242f] dark:border-[#63252c] dark:bg-[#2c1316]/90 dark:text-[#fca5a5]">
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Missing</span>
-            <span className="font-mono-num font-bold">{missing}</span>
+            <span className="font-mono-num ml-0.5 rounded-full bg-white/80 px-1.5 py-0.2 text-[11px] font-bold dark:bg-[#1b0b0d]/60">
+              {missing}
+            </span>
           </span>
         </div>
       </div>
 
-      {/* Ultra-slim edge proportion bar along bottom */}
+      {/* Crisp segmented proportion bar along bottom */}
       <div
-        className="absolute right-0 bottom-0 left-0 flex h-[3px] w-full bg-[#e8efec] dark:bg-[#1a2621]"
+        className="absolute right-0 bottom-0 left-0 flex h-1 w-full gap-[2px] bg-[#e8efec] dark:bg-[#1a2621]"
         role="img"
         aria-label={`${confirmed} confirmed, ${unclear} unclear, ${missing} missing`}
       >

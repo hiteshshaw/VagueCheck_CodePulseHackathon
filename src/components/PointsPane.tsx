@@ -120,10 +120,10 @@ export function PointsPane({
   return (
     <section
       aria-label="Extracted project points"
-      className="paper-panel flex h-full flex-col rounded-2xl p-4"
+      className="paper-panel flex h-full flex-col overflow-hidden rounded-2xl"
     >
       {/* Top toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4e0da] pb-3 dark:border-[#23302b]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-3 dark:border-[#21302a] dark:bg-[#101915]/80">
         <SlidingTabBar
           options={tabOptions}
           activeId={filter}
@@ -143,7 +143,7 @@ export function PointsPane({
         id="pts-panel"
         role="tabpanel"
         aria-labelledby={tabOptions.find((t) => t.id === filter)?.tabId}
-        className="vc-scroll mt-3 max-h-[680px] flex-1 space-y-3 overflow-y-auto pr-0.5"
+        className="vc-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3.5"
       >
         {/* Contradiction banner */}
         {contradictions.length > 0 && (
@@ -292,28 +292,28 @@ export function PointsPane({
             const userConfirmedNoQuote = isUserConfirmedWithoutQuote(point);
             const isHighlighted = activeHighlight?.pointId === point.id;
 
-            const statusRail =
+            const statusDot =
               point.status === 'Confirmed'
-                ? 'border-l-[3px] border-l-emerald-500 dark:border-l-[#34d399]'
+                ? 'bg-emerald-500 dark:bg-[#34d399]'
                 : point.status === 'Unclear'
-                  ? 'border-l-[3px] border-l-[#d9a422]'
-                  : 'border-l-[3px] border-l-red-500 dark:border-l-[#fca5a5]';
+                  ? 'bg-[#d9a422]'
+                  : 'bg-red-500 dark:bg-[#fca5a5]';
 
             return (
               <article
                 key={`${filter}-${point.id}`}
                 style={{ animationDelay: `${Math.min(index * 32, 240)}ms` }}
                 className={[
-                  'animate-card-in rounded-xl border border-[#d4e0da]/70 bg-white/60 p-3.5 transition-colors hover:bg-white/90 dark:border-[#23302b]/80 dark:bg-[#131d19]/65 dark:hover:bg-[#16221d]',
-                  statusRail,
+                  'animate-card-in rounded-xl border border-[#dce7e1] bg-white p-3.5 shadow-[0_1px_2px_rgba(16,42,33,0.04)] transition-all duration-200 hover:border-[#0d6e58]/35 hover:shadow-[0_8px_22px_-12px_rgba(13,110,88,0.22)] dark:border-[#21302a] dark:bg-[#121c18] dark:shadow-none dark:hover:border-[#34d399]/35 dark:hover:bg-[#15211c]',
                   isHighlighted
                     ? 'ring-2 ring-[#0d6e58]/55 dark:ring-[#34d399]/55'
                     : '',
                 ].join(' ')}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-num text-[10px] font-semibold tracking-wider text-[#566660] uppercase dark:text-[#7f948b]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono-num inline-flex items-center gap-1.5 rounded-md bg-[#eef5f1] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#334841] uppercase dark:bg-[#182620] dark:text-[#98b4a8]">
+                      <span className={`h-1.5 w-1.5 rounded-full ${statusDot}`} aria-hidden="true" />
                       {CATEGORY_META[point.category].shortLabel}
                     </span>
                     {isManual && (
@@ -447,12 +447,12 @@ export function PointsPane({
                 )}
 
                 {point.quote && (
-                  <div className="mt-2">
+                  <div className="mt-2.5">
                     {point.quoteSource === 'reply' ? (
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(point.quote!, point.id, 'reply')}
-                        className="flex w-full cursor-pointer items-start gap-1.5 border-l-2 border-[#d9a422]/70 pl-2.5 text-left text-[11px] leading-snug text-[#42524c] transition-colors hover:border-[#d9a422] hover:text-[#8a5a00] dark:border-[#fcd34d]/60 dark:text-[#a6b8b0] dark:hover:border-[#fcd34d] dark:hover:text-[#fef3c7]"
+                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#eed384]/80 bg-[#fef7e0]/60 px-2.5 py-2 text-left text-[11px] leading-snug text-[#6c4800] transition-colors hover:border-[#d9a422] hover:bg-[#fef7e0] dark:border-[#5c4716] dark:bg-[#241c0a]/80 dark:text-[#fcd34d]/90 dark:hover:border-[#fcd34d] dark:hover:bg-[#2c220c]"
                       >
                         <Quote className="mt-0.5 h-3 w-3 shrink-0 text-[#8a5a00] dark:text-[#fcd34d]" aria-hidden="true" />
                         <span>“{point.quote}”</span>
@@ -461,9 +461,9 @@ export function PointsPane({
                       <button
                         type="button"
                         onClick={() => onHighlightQuote(point.quote!, point.id, 'request')}
-                        className="flex w-full cursor-pointer items-start gap-1.5 border-l-2 border-[#0d6e58]/40 pl-2.5 text-left text-[11px] leading-snug text-[#566660] transition-colors hover:border-[#0d6e58] hover:text-[#08392f] dark:border-[#34d399]/35 dark:text-[#7f948b] dark:hover:border-[#34d399] dark:hover:text-[#d1fae5]"
+                        className="flex w-full cursor-pointer items-start gap-2 rounded-lg border border-[#e0ebe5] bg-[#f6faf7] px-2.5 py-2 text-left text-[11px] leading-snug text-[#42524c] transition-colors hover:border-[#0d6e58]/40 hover:bg-[#ecfdf5]/75 hover:text-[#08392f] dark:border-[#1e2d27] dark:bg-[#0c1411] dark:text-[#98b0a5] dark:hover:border-[#34d399]/40 dark:hover:bg-[#0f221b] dark:hover:text-[#d1fae5]"
                       >
-                        <Quote className="mt-0.5 h-3 w-3 shrink-0 text-[#0d6e58]/80 dark:text-[#34d399]/80" aria-hidden="true" />
+                        <Quote className="mt-0.5 h-3 w-3 shrink-0 text-[#0d6e58]/75 dark:text-[#34d399]/75" aria-hidden="true" />
                         <span>“{point.quote}”</span>
                       </button>
                     )}

@@ -47,11 +47,11 @@ export function SourcePane({
   return (
     <section
       aria-label="Original client request"
-      className="paper-panel flex h-full flex-col rounded-2xl p-4"
+      className="paper-panel flex h-full flex-col overflow-hidden rounded-2xl"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[#d4e0da] pb-3 dark:border-[#23302b]">
+      <div className="flex items-center justify-between gap-2 border-b border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-3.5 dark:border-[#21302a] dark:bg-[#101915]/80">
         <div>
-          <h2 className="text-sm font-bold text-[#111916] dark:text-[#eaf2ee]">
+          <h2 className="text-sm font-bold tracking-[-0.01em] text-[#111916] dark:text-[#eaf2ee]">
             Original request
           </h2>
           <p className="text-[11px] text-[#566660] dark:text-[#7f948b]">
@@ -72,8 +72,9 @@ export function SourcePane({
         </div>
       </div>
 
+      <div className="flex min-h-0 flex-1 flex-col p-4">
       {activeHighlight && (
-        <div className="mt-3 flex items-start justify-between gap-2 rounded-xl border border-[#0d6e58]/30 bg-[#ecfdf5] px-3 py-2 text-[11px] text-[#08392f] dark:border-[#34d399]/35 dark:bg-[#0f241d] dark:text-[#a7f3d0]">
+        <div className="mb-3 flex items-start justify-between gap-2 rounded-xl border border-[#0d6e58]/30 bg-[#ecfdf5] px-3 py-2 text-[11px] text-[#08392f] dark:border-[#34d399]/35 dark:bg-[#0f241d] dark:text-[#a7f3d0]">
           <span className="min-w-0 leading-snug">
             <span className="font-semibold">Highlighted:</span> “
             {activeHighlight.quote.length > 90
@@ -93,8 +94,8 @@ export function SourcePane({
         </div>
       )}
 
-      <div className="vc-scroll mt-3 max-h-[420px] flex-1 space-y-4 overflow-y-auto px-1 py-1 text-[13px] leading-[1.78] whitespace-pre-wrap text-[#111916] lg:max-h-[640px] dark:text-[#eaf2ee]">
-        <div>
+      <div className="vc-scroll min-h-0 flex-1 space-y-4 overflow-y-auto pr-0.5">
+        <div className="rounded-xl border border-[#e0ebe5] bg-[#f7faf8]/80 p-3.5 text-[13px] leading-[1.78] whitespace-pre-wrap text-[#111916] dark:border-[#1f2e28] dark:bg-[#0c1411]/85 dark:text-[#eaf2ee]">
           {segments.map((seg, idx) => {
             if (seg.isQuoteMatch) {
               const refProp = !assignedMatchRef
@@ -224,8 +225,12 @@ export function SourcePane({
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#d4e0da] pt-2.5 text-[11px] text-[#566660] dark:border-[#23302b] dark:text-[#7f948b]">
-        <span>{channelLabel}</span>
+      </div>
+
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#dde7e2] bg-[#f7faf8]/80 px-4 py-2.5 text-[11px] text-[#566660] dark:border-[#21302a] dark:bg-[#101915]/80 dark:text-[#7f948b]">
+        <span className="rounded-md border border-[#d4e0da] bg-white px-2 py-0.5 text-[10.5px] font-medium text-[#42524c] dark:border-[#23302b] dark:bg-[#141e1a] dark:text-[#a6b8b0]">
+          {channelLabel}
+        </span>
         <div className="flex items-center gap-2">
           <span className="font-mono-num">{sourceText.length.toLocaleString()} chars</span>
           <CopyButton text={sourceText} label="Copy" size="xs" />
