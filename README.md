@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./screenshots/splash-intro.jpg" alt="VagueCheck — Verbatim-Checked, Zero Guesswork" width="100%" />
+  <img src="./screenshots/splash-intro.jpg" alt="VagueCheck — Verbatim-Checked, Zero Guesswork" width="80%" />
 </p>
 
 <h1 align="center">VagueCheck</h1>
