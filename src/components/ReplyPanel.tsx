@@ -253,6 +253,27 @@ export function ReplyPanel({
             </div>
           ) : (
             <>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#bdebd5] bg-[#ecfdf5]/75 px-3 py-2 dark:border-[#1b4738] dark:bg-[#0d231c]/80">
+                <span className="font-mono-num text-[11px] font-semibold text-[#0d6e58] dark:text-[#34d399]">
+                  {readyToApplyCount} of {proposal.updates.length} selected to apply
+                </span>
+                <MagneticButton
+                  type="button"
+                  size="sm"
+                  disabled={readyToApplyCount === 0}
+                  onClick={() =>
+                    onApplyApproved({
+                      approvedIds,
+                      allowOverwriteIds,
+                      conflictChoices,
+                    })
+                  }
+                >
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Apply approved ({readyToApplyCount})</span>
+                </MagneticButton>
+              </div>
+
               <div className="space-y-3">
                 {proposal.updates.map((update) => {
                   const existing = findExisting(update);
@@ -287,28 +308,28 @@ export function ReplyPanel({
                             onClick={() => toggleDecision(update.id, 'approve')}
                             aria-pressed={isApproved}
                             className={[
-                              'inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors',
+                              'inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors',
                               isApproved
-                                ? 'border-[#111916] bg-[#111916] text-[#f5f7f5] dark:border-[#eaf2ee] dark:bg-[#eaf2ee] dark:text-[#0d1411]'
-                                : 'border-[#c8d6cf] bg-white text-[#42524c] dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#a6b8b0]',
+                                ? 'border-[#0d6e58] bg-[#0d6e58] text-white dark:border-[#34d399] dark:bg-[#34d399] dark:text-[#071510]'
+                                : 'border-[#c8d6cf] bg-white text-[#42524c] hover:border-[#0d6e58]/50 dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#a6b8b0]',
                             ].join(' ')}
                           >
                             <Check className="h-3 w-3" aria-hidden="true" />
-                            Approve
+                            {isApproved ? 'Approved' : 'Approve'}
                           </button>
                           <button
                             type="button"
                             onClick={() => toggleDecision(update.id, 'skip')}
                             aria-pressed={!isApproved}
                             className={[
-                              'inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors',
+                              'inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors',
                               !isApproved
                                 ? 'border-[#566660] bg-[#566660] text-white dark:border-[#7f948b] dark:bg-[#2e4038]'
-                                : 'border-[#c8d6cf] bg-white text-[#42524c] dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#a6b8b0]',
+                                : 'border-[#c8d6cf] bg-white text-[#42524c] hover:border-[#566660] dark:border-[#23302b] dark:bg-[#0d1411] dark:text-[#a6b8b0]',
                             ].join(' ')}
                           >
                             <X className="h-3 w-3" aria-hidden="true" />
-                            Skip
+                            {!isApproved ? 'Skipped' : 'Skip'}
                           </button>
                         </div>
                       </div>
